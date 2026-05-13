@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerala CM Poll 2026</title>
+  <meta
+    name="description"
+    content="Kerala CM Poll 2026 is an educational public opinion demo poll website built with HTML, CSS, and JavaScript."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    /* ===== Theme ===== */
+    :root {
+      --saffron: #ff6b1a;
+      --deep: #091427;
+      --deep-soft: #12213a;
+      --gold: #f0b429;
+      --cream: #fff8f0;
+      --green: #1a6b3a;
+      --sky: #88b7ff;
+      --card-bg: #ffffff;
+      --shadow: 0 22px 60px rgba(10, 22, 40, 0.22);
+      --shadow-soft: 0 16px 36px rgba(10, 22, 40, 0.14);
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-border: rgba(255, 255, 255, 0.12);
+      --admin-bg: #0f172a;
+      --admin-card: #1b2840;
+      --admin-border: rgba(255, 255, 255, 0.08);
+      --danger: #ff7d7d;
+      --success: #34d399;
+      --phone-width: 30rem;
+      --radius-xl: 1.75rem;
+      --radius-lg: 1.3rem;
+      --radius-md: 1rem;
+      --radius-sm: 0.8rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: var(--deep);
+      color: var(--cream);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      display: none;
+      min-height: 100dvh;
+      position: relative;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ===== Shared background ===== */
+    .bg-pattern::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(255, 107, 26, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(26, 107, 58, 0.18) 0%, transparent 60%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(255, 255, 255, 0.016) 40px,
+          rgba(255, 255, 255, 0.016) 41px
+        );
+    }
+
+    /* ===== Poll page ===== */
+    .poll-shell {
+      position: relative;
+      z-index: 1;
+      width: min(100%, var(--phone-width));
+      margin: 0 auto;
+      padding: 1.15rem 0.95rem 2rem;
+    }
+
+    .poll-header {
+      margin-bottom: 1.3rem;
+    }
+
+    .flag-strip {
+      display: flex;
+      height: 6px;
+      width: 8.8rem;
+      margin: 0 auto 1rem;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .flag-strip span {
+      flex: 1;
+    }
+
+    .flag-s {
+      background: var(--saffron);
+    }
+
+    .flag-w {
+      background: #ffffff;
+    }
+
+    .flag-g {
+      background: var(--green);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(18, 33, 58, 0.96), rgba(12, 22, 42, 0.96));
+      border: 1px solid var(--panel-border);
+      border-radius: 1.8rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .eyebrow {
+      margin-bottom: 0.75rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .poll-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 9vw, 3.2rem);
+      line-height: 1.05;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+
+    .poll-title span {
+      display: block;
+      color: var(--saffron);
+    }
+
+    .subtitle {
+      max-width: 30ch;
+      margin: 0 auto;
+      color: rgba(255, 248, 240, 0.72);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .hero-disclaimer {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 248, 240, 0.88);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .hero-note {
+      margin-top: 0.75rem;
+      color: rgba(255, 248, 240, 0.58);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .stat-pill {
+      padding: 0.9rem;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+
+    .stat-pill-label {
+      display: block;
+      color: rgba(255, 248, 240, 0.56);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-pill-value {
+      display: block;
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .poll-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .candidate-card {
+      overflow: hidden;
+      border-radius: 1.6rem;
+      background: rgba(255, 255, 255, 0.32);
+      box-shadow: var(--shadow-soft);
+      color: var(--deep);
+      border: 1px solid rgba(9, 20, 39, 0.08);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .candidate-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px rgba(10, 22, 40, 0.2);
+    }
+
+    .candidate-card.selected {
+      border-color: rgba(255, 107, 26, 0.55);
+      box-shadow:
+        0 28px 60px rgba(10, 22, 40, 0.2),
+        0 0 0 4px rgba(255, 107, 26, 0.12);
+    }
+
+    .card-photo-wrap {
+      position: relative;
+      height: 18.5rem;
+      background: linear-gradient(160deg, #dce8f4 0%, #c5d8ea 100%);
+      overflow: hidden;
+    }
+
+    .card-photo-wrap::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4rem;
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.34) 0%, transparent 100%);
+    }
+
+    .card-photo-wrap img,
+    .card-photo-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .card-ribbon {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 2;
+      padding: 0.36rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(26, 107, 58, 0.92);
+      color: #ffffff;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 1;
+      margin: -2.35rem 0.8rem 0.8rem;
+      padding: 1rem 1rem 1.05rem;
+      border-radius: 1.25rem;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.86) 22%,
+        rgba(255, 255, 255, 0.94) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(14px);
+    }
+
+    .candidate-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.38rem;
+      line-height: 1.2;
+      color: var(--deep);
+      margin-bottom: 0.3rem;
+    }
+
+    .candidate-role {
+      color: var(--green);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .candidate-description {
+      color: rgba(9, 20, 39, 0.72);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .candidate-stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      color: rgba(9, 20, 39, 0.5);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .candidate-stats strong {
+      display: block;
+      color: var(--deep);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: normal;
+      text-transform: none;
+      margin-top: 0.16rem;
+    }
+
+    .progress-wrap {
+      margin-bottom: 1rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 0.56rem;
+      border-radius: 999px;
+      background: #edf1f5;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--saffron));
+      transition: width 800ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .vote-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .vote-button {
+      flex: 1;
+      padding: 0.95rem 1rem;
+      border-radius: 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: background 220ms ease, color 220ms ease, transform 220ms ease, opacity 220ms ease;
+    }
+
+    .vote-button:not(:disabled) {
+      background: var(--deep);
+      color: #ffffff;
+    }
+
+    .vote-button:not(:disabled):hover {
+      background: var(--saffron);
+      transform: translateY(-1px);
+    }
+
+    .vote-button.voted {
+      background: linear-gradient(135deg, var(--green), #29a263);
+      color: #ffffff;
+    }
+
+    .vote-button.locked {
+      background: #f5f5f5;
+      color: rgba(9, 20, 39, 0.4);
+      cursor: not-allowed;
+    }
+
+    .thank-you {
+      display: none;
+      margin-top: 1rem;
+      padding: 1.15rem 1rem;
+      border-radius: 1.2rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      animation: fade-up 260ms ease;
+    }
+
+    .thank-you.show {
+      display: block;
+    }
+
+    .thank-you-icon {
+      font-size: 2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .thank-you h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .thank-you p {
+      color: rgba(255, 248, 240, 0.66);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .poll-footer {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 1.2rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .footer-disclaimer {
+      color: rgba(255, 248, 240, 0.94);
+      font-size: 0.88rem;
+      line-height: 1.68;
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-note {
+      color: rgba(255, 248, 240, 0.48);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-contact {
+      color: rgba(255, 248, 240, 0.72);
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+
+    .footer-contact a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .admin-link-btn {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      transition: background 220ms ease, transform 220ms ease, border-color 220ms ease;
+    }
+
+    .admin-link-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* ===== Login page ===== */
+    #loginPage {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--admin-bg);
+      overflow: hidden;
+    }
+
+    #loginPage.active {
+      display: flex;
+    }
+
+    #loginPage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 50% 0%, rgba(99, 102, 241, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .login-box {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 28rem);
+      padding: 1rem;
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .login-logo .shield {
+      font-size: 2.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .login-logo h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.7rem;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .login-card {
+      border-radius: 1.4rem;
+      padding: 1.5rem;
+      background: var(--admin-card);
+      border: 1px solid var(--admin-border);
+      box-shadow: var(--shadow);
+    }
+
+    .login-card-note {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .login-field {
+      margin-bottom: 1rem;
+    }
+
+    .login-field label {
+      display: block;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .login-field input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      outline: none;
+      transition: border-color 220ms ease, background 220ms ease;
+    }
+
+    .login-field input:focus {
+      border-color: rgba(136, 183, 255, 0.55);
+      background: rgba(136, 183, 255, 0.08);
+    }
+
+    .login-field input::placeholder {
+      color: rgba(255, 255, 255, 0.24);
+    }
+
+    .login-actions {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .login-btn,
+    .back-btn,
+    .admin-control-btn {
+      width: 100%;
+      padding: 0.92rem 1rem;
+      border-radius: 0.9rem;
+      font-weight: 800;
+      transition: transform 200ms ease, opacity 200ms ease, background 200ms ease;
+    }
+
+    .login-btn {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #ffffff;
+    }
+
+    .login-btn:hover,
+    .back-btn:hover,
+    .admin-control-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .login-error {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(255, 125, 125, 0.28);
+      background: rgba(255, 125, 125, 0.12);
+      color: #ffc3c3;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    /* ===== Admin page ===== */
+    #adminPage {
+      background: var(--admin-bg);
+    }
+
+    .admin-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid var(--admin-border);
+      backdrop-filter: blur(14px);
+    }
+
+    .admin-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .admin-live-dot {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    .admin-nav-brand span {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 1.18rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .admin-nav-brand small {
+      display: block;
+      color: rgba(255, 255, 255, 0.36);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .admin-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.24);
+      color: #22c55e;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .live-badge::before {
+      content: "";
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 50%;
+      background: currentColor;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    .logout-btn {
+      padding: 0.7rem 0.95rem;
+      border-radius: 0.8rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .admin-shell {
+      width: min(100%, 76rem);
+      margin: 0 auto;
+      padding: 1.2rem 0.95rem 2rem;
+    }
+
+    .admin-hero {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .admin-headline-card,
+    .admin-panel,
+    .leader-card,
+    .admin-stat-card,
+    .chart-section,
+    .activity-section {
+      border-radius: 1.2rem;
+      background: var(--admin-card);
+      border: 1px solid var(--admin-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .admin-headline-card {
+      padding: 1.25rem;
+    }
+
+    .admin-headline-card h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.8rem;
+      color: #ffffff;
+      margin-bottom: 0.55rem;
+    }
+
+    .admin-headline-card p {
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.7;
+      font-size: 0.94rem;
+    }
+
+    .admin-header-note {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: 0.95rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .admin-stat-card {
+      padding: 1rem;
+    }
+
+    .admin-stat-card.highlight {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(139, 92, 246, 0.14));
+      border-color: rgba(136, 183, 255, 0.2);
+    }
+
+    .admin-stat-label {
+      color: rgba(255, 255, 255, 0.38);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .admin-stat-value {
+      font-family: "Playfair Display", serif;
+      font-size: 1.85rem;
+      line-height: 1;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .admin-stat-meta {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+
+    .leader-card {
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(240, 180, 41, 0.14), rgba(34, 197, 94, 0.08), rgba(99, 102, 241, 0.12));
+      border-color: rgba(240, 180, 41, 0.16);
+    }
+
+    .leader-kicker {
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .leader-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .leader-copy {
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 0.85rem;
+      color: #ffffff;
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--admin-border);
+    }
+
+    .results-grid {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .result-card {
+      overflow: hidden;
+      border-radius: 1.2rem;
+      background: rgba(27, 40, 64, 0.6);
+      border: 1px solid var(--admin-border);
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+
+    .result-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .result-card.leading {
+      border-color: rgba(240, 180, 41, 0.34);
+      background: linear-gradient(160deg, rgba(240, 180, 41, 0.1), var(--admin-card));
+    }
+
+    .result-photo {
+      position: relative;
+      height: 14.5rem;
+      overflow: hidden;
+      background: linear-gradient(160deg, #23395d 0%, #294b77 100%);
+    }
+
+    .result-photo::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.4rem;
+      background: linear-gradient(to top, rgba(27, 40, 64, 0.32) 0%, transparent 100%);
+    }
+
+    .result-photo img,
+    .result-photo svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .winner-badge {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      z-index: 2;
+      padding: 0.34rem 0.7rem;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #0b0b0b;
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .result-body {
+      position: relative;
+      z-index: 1;
+      margin: -1.75rem 0.8rem 0.8rem;
+      padding: 0.95rem;
+      border-radius: 1rem;
+      background: linear-gradient(
+        180deg,
+        rgba(27, 40, 64, 0.5) 0%,
+        rgba(27, 40, 64, 0.86) 24%,
+        rgba(27, 40, 64, 0.96) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .result-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin-bottom: 0.22rem;
+    }
+
+    .result-role {
+      color: rgba(255, 255, 255, 0.38);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .result-description {
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 0.87rem;
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+
+    .result-metrics {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 0.6rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .result-metrics strong {
+      display: block;
+      margin-top: 0.14rem;
+      color: #ffffff;
+      font-size: 1rem;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    .result-bar-bg {
+      height: 0.48rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .result-bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .fill-satheesan {
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    }
+
+    .fill-venugopal {
+      background: linear-gradient(90deg, #10b981, #059669);
+    }
+
+    .fill-chennithala {
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+    }
+
+    .chart-section,
+    .activity-section {
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.8rem;
+      height: 11rem;
+      padding-top: 1rem;
+    }
+
+    .chart-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .chart-bar-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .chart-bar {
+      position: relative;
+      width: 100%;
+      height: 0;
+      min-height: 0.24rem;
+      border-radius: 0.75rem 0.75rem 0 0;
+      transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .chart-bar-label {
+      color: rgba(255, 255, 255, 0.46);
+      font-size: 0.72rem;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .chart-bar-value {
+      position: absolute;
+      top: -1.55rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .chart-bar-satheesan {
+      background: linear-gradient(180deg, #8b5cf6, #6366f1);
+    }
+
+    .chart-bar-venugopal {
+      background: linear-gradient(180deg, #34d399, #10b981);
+    }
+
+    .chart-bar-chennithala {
+      background: linear-gradient(180deg, #fbbf24, #f59e0b);
+    }
+
+    .refresh-note {
+      margin-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255, 255, 255, 0.34);
+      font-size: 0.78rem;
+    }
+
+    .refresh-note::before {
+      content: "";
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-top-color: rgba(136, 183, 255, 0.8);
+      animation: spin 1s linear infinite;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 0.9rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .activity-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .activity-dot.s {
+      background: #8b5cf6;
+    }
+
+    .activity-dot.v {
+      background: #10b981;
+    }
+
+    .activity-dot.c {
+      background: #f59e0b;
+    }
+
+    .activity-text {
+      flex: 1;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .activity-text strong {
+      color: #ffffff;
+    }
+
+    .activity-time {
+      color: rgba(255, 255, 255, 0.28);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      padding: 1rem;
+      border-radius: 0.9rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.34);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .admin-controls {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+    }
+
+    .admin-control-btn {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .admin-control-btn.reset {
+      background: rgba(255, 125, 125, 0.12);
+      border-color: rgba(255, 125, 125, 0.2);
+      color: #ffd4d4;
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes blink {
+      0%,
+      100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.35;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ===== Larger screens ===== */
+    @media (min-width: 52rem) {
+      .admin-shell {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .admin-hero {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+
+      .chart-activity-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 24rem) {
+      .hero-stats,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Public poll page -->
+  <div id="pollPage" class="page active bg-pattern">
+    <div class="poll-shell">
+      <header class="poll-header">
+        <div class="flag-strip" aria-hidden="true">
+          <span class="flag-s"></span>
+          <span class="flag-w"></span>
+          <span class="flag-g"></span>
+        </div>
+
+        <section class="hero-card" aria-labelledby="pollTitle">
+          <p class="eyebrow">Kerala CM Poll 2026</p>
+          <h1 class="poll-title" id="pollTitle">Who Should Be <span>Kerala's Next CM?</span></h1>
+          <p class="subtitle">Vote in this educational public opinion demo poll.</p>
+
+          <div class="hero-disclaimer">
+            This poll is created only for educational, UI practice, and demo purposes. It is not an official election survey or voting platform.
+          </div>
+
+          <p class="hero-note">
+            This is an educational/demo public opinion poll website. It is not connected to any political party, government body, Election Commission, news agency, or survey company.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-pill-label">Total Votes</span>
+              <span class="stat-pill-value" id="totalVotesTop">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-pill-label">Poll Type</span>
+              <span class="stat-pill-value" style="font-size: 1.08rem;">Demo Only</span>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <div class="poll-grid" id="pollGrid" aria-live="polite"></div>
+
+        <section class="thank-you" id="thankYouMessage" aria-live="polite">
+          <div class="thank-you-icon">🙏</div>
+          <h3>Thank you for participating in this educational poll.</h3>
+          <p>Results update instantly in this browser for demo and UI practice purposes only.</p>
+        </section>
+      </main>
+
+      <footer class="poll-footer">
+        <p class="footer-disclaimer">
+          This poll is created only for educational, UI practice, and demo purposes. It is not an official election survey or voting platform.
+        </p>
+        <p class="footer-note">
+          Kerala CM Poll 2026 does not claim to predict the real Chief Minister outcome and does not present official results.
+        </p>
+        <p class="footer-contact">
+          Contact: <a href="mailto:ajlancontactme@gmail.com">ajlancontactme@gmail.com</a>
+        </p>
+        <button type="button" class="admin-link-btn" id="adminLoginButton">Admin Login</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Admin login page -->
+  <div id="loginPage" class="page">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="shield">🛡️</div>
+        <h2>Admin Portal</h2>
+      </div>
+
+      <div class="login-card">
+        <p class="login-card-note">
+          Demo access only. Use the provided credentials to open the admin dashboard for this educational poll.
+        </p>
+
+        <div class="login-field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" autocomplete="username" placeholder="Enter username">
+        </div>
+
+        <div class="login-field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password">
+        </div>
+
+        <div class="login-actions">
+          <button type="button" class="login-btn" id="loginButton">Sign In</button>
+          <button type="button" class="back-btn" id="backToPollButton">Back to Poll</button>
+        </div>
+
+        <div class="login-error" id="loginError">Invalid username or password.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin dashboard page -->
+  <div id="adminPage" class="page">
+    <nav class="admin-nav">
+      <div class="admin-nav-brand">
+        <div class="admin-live-dot"></div>
+        <div>
+          <span>Poll Dashboard</span>
+          <small>Admin Panel</small>
+        </div>
+      </div>
+
+      <div class="admin-nav-right">
+        <div class="live-badge">Live</div>
+        <button type="button" class="logout-btn" id="logoutButton">Logout</button>
+      </div>
+    </nav>
+
+    <div class="admin-shell">
+      <section class="admin-hero">
+        <article class="admin-headline-card">
+          <h1>Admin Dashboard</h1>
+          <p>
+            Review total votes, vote share, current leader, and the latest demo activity for this educational public opinion poll.
+          </p>
+          <div class="admin-header-note">
+            This poll is created only for educational, UI practice, and demo purposes. It is not an official election survey or voting platform.
+          </div>
+        </article>
+
+        <article class="leader-card">
+          <p class="leader-kicker">Current Leader</p>
+          <h2 class="leader-title" id="leaderTitle">No leader yet</h2>
+          <p class="leader-copy" id="leaderCopy">Votes will appear here after participation starts.</p>
+        </article>
+      </section>
+
+      <section class="stats-grid" id="statsGrid"></section>
+
+      <h2 class="section-title">Candidate Results</h2>
+      <section class="results-grid" id="resultsGrid"></section>
+
+      <div class="chart-activity-grid">
+        <div>
+          <h2 class="section-title">Vote Comparison</h2>
+          <section class="chart-section">
+            <div class="chart-bars" id="chartBars"></div>
+            <p class="refresh-note">Auto-refreshing while the dashboard is open.</p>
+            <div class="admin-controls">
+              <button type="button" class="admin-control-btn reset" id="resetVotesButton">Reset Votes</button>
+              <button type="button" class="admin-control-btn" id="returnToPollButton">Return to Poll</button>
+            </div>
+          </section>
+        </div>
+
+        <div>
+          <h2 class="section-title">Recent Activity</h2>
+          <section class="activity-section">
+            <div class="activity-list" id="activityList"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== Storage and credentials ===== */
+    const STORAGE_KEYS = {
+      pollState: "kerala-cm-poll-2026-state",
+      adminSession: "kerala-cm-poll-2026-admin-session"
+    };
+
+    const ADMIN_CREDENTIALS = {
+      username: "ajlan@123",
+      password: "ajlancontactme@gmail.com"
+    };
+
+    /* ===== Candidate data ===== */
+    const candidates = [
+      {
+        id: "kc-venugopal",
+        short: "Venugopal",
+        role: "Congress Leader",
+        imageClass: "fill-venugopal",
+        chartClass: "chart-bar-venugopal",
+        dotClass: "v",
+        initials: "KCV",
+        photoColor: "#0d6b3a",
+        imageSources: [
+          "assets/poll/kc-venugopal.jpg"
+        ],
+        name: "K. C. Venugopal",
+        description:
+          "Congress leader and AICC General Secretary (Organisation). As of May 2026, media reports mention him as one of the leading contenders in the Kerala CM discussion."
+      },
+      {
+        id: "vd-satheesan",
+        short: "Satheesan",
+        role: "Former Leader of Opposition",
+        imageClass: "fill-satheesan",
+        chartClass: "chart-bar-satheesan",
+        dotClass: "s",
+        initials: "VDS",
+        photoColor: "#1a4a8c",
+        imageSources: [
+          "assets/poll/vd-satheesan.jpg"
+        ],
+        name: "V. D. Satheesan",
+        description:
+          "Former Leader of Opposition in Kerala from 2021–2026. Recognised for his leadership role in the UDF comeback and support among party workers."
+      },
+      {
+        id: "ramesh-chennithala",
+        short: "Chennithala",
+        role: "Senior Congress Leader",
+        imageClass: "fill-chennithala",
+        chartClass: "chart-bar-chennithala",
+        dotClass: "c",
+        initials: "RC",
+        photoColor: "#8c3a1a",
+        imageSources: [
+          "assets/poll/ramesh-chennithala.jpg"
+        ],
+        name: "Ramesh Chennithala",
+        description:
+          "Senior Congress leader, former Kerala Home Minister, and experienced political leader who remains part of the CM discussion."
+      }
+    ];
+
+    /* ===== DOM references ===== */
+    const pollPage = document.getElementById("pollPage");
+    const loginPage = document.getElementById("loginPage");
+    const adminPage = document.getElementById("adminPage");
+    const pollGrid = document.getElementById("pollGrid");
+    const totalVotesTop = document.getElementById("totalVotesTop");
+    const thankYouMessage = document.getElementById("thankYouMessage");
+    const adminLoginButton = document.getElementById("adminLoginButton");
+    const loginUsername = document.getElementById("loginUsername");
+    const loginPassword = document.getElementById("loginPassword");
+    const loginButton = document.getElementById("loginButton");
+    const backToPollButton = document.getElementById("backToPollButton");
+    const loginError = document.getElementById("loginError");
+    const logoutButton = document.getElementById("logoutButton");
+    const statsGrid = document.getElementById("statsGrid");
+    const leaderTitle = document.getElementById("leaderTitle");
+    const leaderCopy = document.getElementById("leaderCopy");
+    const resultsGrid = document.getElementById("resultsGrid");
+    const chartBars = document.getElementById("chartBars");
+    const activityList = document.getElementById("activityList");
+    const resetVotesButton = document.getElementById("resetVotesButton");
+    const returnToPollButton = document.getElementById("returnToPollButton");
+
+    let refreshTimer = null;
+
+    /* ===== Poll state helpers ===== */
+    function getInitialState() {
+      return {
+        counts: candidates.reduce((accumulator, candidate) => {
+          accumulator[candidate.id] = 0;
+          return accumulator;
+        }, {}),
+        myVote: null,
+        activity: []
+      };
+    }
+
+    function getState() {
+      const storedState = localStorage.getItem(STORAGE_KEYS.pollState);
+
+      if (!storedState) {
+        return getInitialState();
+      }
+
+      try {
+        const parsedState = JSON.parse(storedState);
+        const safeState = getInitialState();
+
+        candidates.forEach((candidate) => {
+          safeState.counts[candidate.id] = Number(parsedState?.counts?.[candidate.id]) || 0;
+        });
+
+        if (typeof parsedState?.myVote === "string" && safeState.counts[parsedState.myVote] !== undefined) {
+          safeState.myVote = parsedState.myVote;
+        }
+
+        if (Array.isArray(parsedState?.activity)) {
+          safeState.activity = parsedState.activity
+            .filter((entry) => typeof entry?.id === "string" && typeof entry?.name === "string" && typeof entry?.time === "string")
+            .slice(0, 20);
+        }
+
+        return safeState;
+      } catch (error) {
+        return getInitialState();
+      }
+    }
+
+    function saveState(nextState) {
+      localStorage.setItem(STORAGE_KEYS.pollState, JSON.stringify(nextState));
+    }
+
+    function isAdminLoggedIn() {
+      return localStorage.getItem(STORAGE_KEYS.adminSession) === "true";
+    }
+
+    function setAdminSession(value) {
+      localStorage.setItem(STORAGE_KEYS.adminSession, String(value));
+    }
+
+    function getTotalVotes(state) {
+      return Object.values(state.counts).reduce((sum, count) => sum + count, 0);
+    }
+
+    function getCandidateStats(state) {
+      const totalVotes = getTotalVotes(state);
+
+      return candidates.map((candidate) => {
+        const votes = state.counts[candidate.id] || 0;
+        const percentage = totalVotes === 0 ? 0 : (votes / totalVotes) * 100;
+
+        return {
+          ...candidate,
+          votes,
+          percentage
+        };
+      });
+    }
+
+    function formatPercent(value) {
+      return `${value.toFixed(1)}%`;
+    }
+
+    function getActivityTime() {
+      return new Date().toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    /* ===== Page navigation ===== */
+    function showPage(pageToShow) {
+      [pollPage, loginPage, adminPage].forEach((page) => page.classList.remove("active"));
+      pageToShow.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showPollPage() {
+      stopAutoRefresh();
+      showPage(pollPage);
+    }
+
+    function showLoginPage() {
+      if (isAdminLoggedIn()) {
+        showAdminPage();
+        return;
+      }
+
+      loginError.classList.remove("show");
+      loginPassword.value = "";
+      showPage(loginPage);
+      setTimeout(() => loginUsername.focus(), 50);
+    }
+
+    function showAdminPage() {
+      renderDashboard();
+      startAutoRefresh();
+      showPage(adminPage);
+    }
+
+    /* ===== Poll rendering ===== */
+    function renderPoll() {
+      const state = getState();
+      const stats = getCandidateStats(state);
+      const totalVotes = getTotalVotes(state);
+      const hasVoted = Boolean(state.myVote);
+
+      totalVotesTop.textContent = totalVotes.toLocaleString();
+
+      pollGrid.innerHTML = stats
+        .map((candidate) => {
+          const isSelected = state.myVote === candidate.id;
+          const buttonClass = !hasVoted ? "" : isSelected ? "voted" : "locked";
+          const buttonLabel = !hasVoted
+            ? `Vote for ${candidate.short}`
+            : isSelected
+              ? `Vote Recorded for ${candidate.short}`
+              : "Voting Closed";
+
+          return `
+            <article class="candidate-card ${isSelected ? "selected" : ""}">
+              <div class="card-photo-wrap">
+                <div class="card-ribbon">CM Contender</div>
+                <img
+                  src="${candidate.imageSources[0]}"
+                  alt="${candidate.name}"
+                  loading="lazy"
+                  data-srcs='${JSON.stringify(candidate.imageSources)}'
+                  data-src-index="0"
+                  data-initials="${candidate.initials}"
+                  data-color="${candidate.photoColor}"
+                  onerror="tryNextImage(this)"
+                >
+              </div>
+
+              <div class="card-body">
+                <h2 class="candidate-name">${candidate.name}</h2>
+                <p class="candidate-role">${candidate.role}</p>
+                <p class="candidate-description">${candidate.description}</p>
+
+                <div class="candidate-stats">
+                  <div>
+                    Votes
+                    <strong>${candidate.votes.toLocaleString()}</strong>
+                  </div>
+                  <div style="text-align: right;">
+                    Vote Percentage
+                    <strong>${formatPercent(candidate.percentage)}</strong>
+                  </div>
+                </div>
+
+                <div class="progress-wrap">
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: ${candidate.percentage}%;"></div>
+                  </div>
+                </div>
+
+                <div class="vote-row">
+                  <button
+                    type="button"
+                    class="vote-button ${buttonClass}"
+                    data-candidate-id="${candidate.id}"
+                    ${hasVoted ? "disabled" : ""}
+                  >
+                    ${buttonLabel}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      thankYouMessage.classList.toggle("show", hasVoted);
+    }
+
+    function castVote(candidateId) {
+      const state = getState();
+
+      if (state.myVote) {
+        return;
+      }
+
+      state.counts[candidateId] += 1;
+      state.myVote = candidateId;
+
+      const candidate = candidates.find((item) => item.id === candidateId);
+      state.activity.unshift({
+        id: candidate.id,
+        name: candidate.name,
+        time: getActivityTime()
+      });
+      state.activity = state.activity.slice(0, 20);
+
+      saveState(state);
+      renderPoll();
+      renderDashboard();
+    }
+
+    /* ===== Admin login ===== */
+    function handleAdminLogin() {
+      const username = loginUsername.value.trim();
+      const password = loginPassword.value;
+
+      if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+        setAdminSession(true);
+        loginError.classList.remove("show");
+        loginPassword.value = "";
+        showAdminPage();
+        return;
+      }
+
+      loginError.classList.add("show");
+      loginPassword.value = "";
+      loginPassword.focus();
+    }
+
+    function logoutAdmin() {
+      setAdminSession(false);
+      loginUsername.value = "";
+      loginPassword.value = "";
+      showPollPage();
+    }
+
+    /* ===== Dashboard rendering ===== */
+    function renderDashboard() {
+      const state = getState();
+      const totalVotes = getTotalVotes(state);
+      const stats = getCandidateStats(state).sort((left, right) => right.votes - left.votes);
+      const leader = stats[0];
+      const runnerUp = stats[1];
+      const leadMargin = leader && runnerUp ? leader.votes - runnerUp.votes : 0;
+      const tiedLeaders = stats.filter((candidate) => candidate.votes === leader.votes && leader.votes > 0);
+
+      if (totalVotes === 0) {
+        leaderTitle.textContent = "No leader yet";
+        leaderCopy.textContent = "Votes will appear here after participation starts.";
+      } else if (tiedLeaders.length > 1 && leadMargin === 0) {
+        leaderTitle.textContent = "Tie at the top";
+        leaderCopy.textContent = `${tiedLeaders.map((candidate) => candidate.name).join(" and ")} are currently level on votes in this demo poll.`;
+      } else {
+        leaderTitle.textContent = leader.name;
+        leaderCopy.textContent = `${leader.votes.toLocaleString()} votes and ${formatPercent(leader.percentage)} of the total vote count.`;
+      }
+
+      statsGrid.innerHTML = `
+        <article class="admin-stat-card highlight">
+          <p class="admin-stat-label">Total Votes</p>
+          <p class="admin-stat-value">${totalVotes.toLocaleString()}</p>
+          <p class="admin-stat-meta">Stored in localStorage for this browser only.</p>
+        </article>
+        <article class="admin-stat-card">
+          <p class="admin-stat-label">Current Leader</p>
+          <p class="admin-stat-value" style="font-size: 1.35rem;">${totalVotes === 0 ? "None yet" : tiedLeaders.length > 1 && leadMargin === 0 ? "Tie" : leader.short}</p>
+          <p class="admin-stat-meta">${totalVotes === 0 ? "Awaiting first vote." : formatPercent(leader.percentage)}</p>
+        </article>
+        <article class="admin-stat-card">
+          <p class="admin-stat-label">Lead Margin</p>
+          <p class="admin-stat-value">${totalVotes === 0 ? "0" : leadMargin}</p>
+          <p class="admin-stat-meta">${leadMargin === 1 ? "vote" : "votes"} between first and second place.</p>
+        </article>
+        <article class="admin-stat-card">
+          <p class="admin-stat-label">Candidates</p>
+          <p class="admin-stat-value">3</p>
+          <p class="admin-stat-meta">Educational demo public opinion poll only.</p>
+        </article>
+      `;
+
+      resultsGrid.innerHTML = stats
+        .map((candidate) => {
+          const isLeader = totalVotes > 0 && candidate.votes === leader.votes;
+
+          return `
+            <article class="result-card ${isLeader ? "leading" : ""}">
+              <div class="result-photo">
+                ${isLeader ? '<div class="winner-badge">Leading</div>' : ""}
+                <img
+                  src="${candidate.imageSources[0]}"
+                  alt="${candidate.name}"
+                  loading="lazy"
+                  data-srcs='${JSON.stringify(candidate.imageSources)}'
+                  data-src-index="0"
+                  data-initials="${candidate.initials}"
+                  data-color="${candidate.photoColor}"
+                  onerror="tryNextImage(this)"
+                >
+              </div>
+
+              <div class="result-body">
+                <h3 class="result-name">${candidate.name}</h3>
+                <p class="result-role">${candidate.role}</p>
+                <p class="result-description">${candidate.description}</p>
+
+                <div class="result-metrics">
+                  <div>
+                    Votes
+                    <strong>${candidate.votes.toLocaleString()}</strong>
+                  </div>
+                  <div style="text-align: right;">
+                    Vote Share
+                    <strong>${formatPercent(candidate.percentage)}</strong>
+                  </div>
+                </div>
+
+                <div class="result-bar-bg">
+                  <div class="result-bar-fill ${candidate.imageClass}" style="width: ${candidate.percentage}%;"></div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      const maxVotes = Math.max(...stats.map((candidate) => candidate.votes), 1);
+      chartBars.innerHTML = stats
+        .map((candidate) => {
+          const barHeight = Math.max(Math.round((candidate.votes / maxVotes) * 160), candidate.votes > 0 ? 18 : 4);
+
+          return `
+            <div class="chart-col">
+              <div class="chart-bar-wrap">
+                <div class="chart-bar ${candidate.chartClass}" style="height: ${barHeight}px;">
+                  <span class="chart-bar-value">${formatPercent(candidate.percentage)}</span>
+                </div>
+              </div>
+              <div class="chart-bar-label">${candidate.short}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      if (state.activity.length === 0) {
+        activityList.innerHTML = '<div class="empty-state">No votes recorded yet.</div>';
+      } else {
+        activityList.innerHTML = state.activity
+          .slice(0, 10)
+          .map((entry) => {
+            const candidate = candidates.find((item) => item.id === entry.id);
+
+            return `
+              <div class="activity-item">
+                <div class="activity-dot ${candidate?.dotClass || "s"}"></div>
+                <div class="activity-text">Anonymous voter chose <strong>${entry.name}</strong></div>
+                <div class="activity-time">${entry.time}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function resetVotes() {
+      if (!window.confirm("Reset all demo votes and allow this browser to vote again?")) {
+        return;
+      }
+
+      saveState(getInitialState());
+      renderPoll();
+      renderDashboard();
+    }
+
+    /* ===== Image fallback ===== */
+    function tryNextImage(imageElement) {
+      const sources = JSON.parse(imageElement.dataset.srcs || "[]");
+      const nextIndex = Number(imageElement.dataset.srcIndex || "0") + 1;
+
+      if (nextIndex < sources.length) {
+        imageElement.dataset.srcIndex = String(nextIndex);
+        imageElement.src = sources[nextIndex];
+        return;
+      }
+
+      const initials = imageElement.dataset.initials || "CM";
+      const color = imageElement.dataset.color || "#0d6b3a";
+
+      imageElement.outerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="${initials} placeholder portrait">
+          <defs>
+            <linearGradient id="portrait-${initials}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${color}" />
+              <stop offset="100%" stop-color="${color}88" />
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" fill="url(#portrait-${initials})"></rect>
+          <circle cx="250" cy="50" r="80" fill="rgba(255,255,255,0.08)"></circle>
+          <circle cx="40" cy="260" r="65" fill="rgba(255,255,255,0.08)"></circle>
+          <circle cx="150" cy="105" r="48" fill="rgba(255,255,255,0.24)"></circle>
+          <ellipse cx="150" cy="235" rx="76" ry="58" fill="rgba(255,255,255,0.24)"></ellipse>
+          <text
+            x="150"
+            y="112"
+            fill="rgba(255,255,255,0.96)"
+            font-family="Georgia, serif"
+            font-size="42"
+            font-weight="700"
+            text-anchor="middle"
+            letter-spacing="2"
+          >
+            ${initials}
+          </text>
+        </svg>
+      `;
+    }
+
+    /* ===== Refresh sync ===== */
+    function startAutoRefresh() {
+      stopAutoRefresh();
+      refreshTimer = window.setInterval(() => {
+        renderDashboard();
+      }, 5000);
+    }
+
+    function stopAutoRefresh() {
+      if (refreshTimer) {
+        window.clearInterval(refreshTimer);
+        refreshTimer = null;
+      }
+    }
+
+    /* ===== Event listeners ===== */
+    pollGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-candidate-id]");
+
+      if (!button) {
+        return;
+      }
+
+      castVote(button.dataset.candidateId);
+    });
+
+    adminLoginButton.addEventListener("click", showLoginPage);
+    backToPollButton.addEventListener("click", showPollPage);
+    loginButton.addEventListener("click", handleAdminLogin);
+    logoutButton.addEventListener("click", logoutAdmin);
+    resetVotesButton.addEventListener("click", resetVotes);
+    returnToPollButton.addEventListener("click", showPollPage);
+
+    loginPassword.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        handleAdminLogin();
+      }
+    });
+
+    window.addEventListener("storage", () => {
+      renderPoll();
+      if (adminPage.classList.contains("active")) {
+        renderDashboard();
+      }
+    });
+
+    /* ===== Initialize ===== */
+    renderPoll();
+    renderDashboard();
+  </script>
+</body>
+</html>
